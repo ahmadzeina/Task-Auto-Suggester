@@ -3,6 +3,11 @@
 # ============================================================================
 node_modules/
 frontend/node_modules/
+*-env/
+**/pyvenv.cfg
+.gitignore
+.ruff_cache/
+**/.ruff_cache/
 .venv/
 venv/
 env/
