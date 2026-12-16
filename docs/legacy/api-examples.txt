@@ -1,0 +1,155 @@
+Task Auto-Suggester model :
+
+example 1 :
+
+input :
+{
+  "task": "Schedule weekly team sync",
+  "top_k": 8,
+  "threshold": 0.4
+}
+output :
+{
+  "suggestions": [
+    "Schedule weekly team sync",
+    "Organize weekly team sync",
+    "Reschedule weekly team sync",
+    "Prepare weekly team sync",
+    "Send weekly team sync",
+    "Facilitate weekly team sync",
+    "Invite weekly team sync",
+    "Cancel weekly team sync"
+  ]
+}
+
+example 2 :
+
+input :
+{
+  "task": "Implement user API",
+  "top_k": 10,
+  "threshold": 0.4
+}
+output :
+{
+  "suggestions": [
+    "Implement user API",
+    "Develop user API",
+    "Integrate user API",
+    "Write user API",
+    "Design user API",
+    "Refactor user API",
+    "Fix user API",
+    "Test user API",
+    "Optimize user API",
+    "Debug user API"
+  ]
+}
+
+example 3 :
+
+input :
+{
+  "task": "Update API documentation",
+  "top_k": 5,
+  "threshold": 0.5
+}
+output :
+{
+  "suggestions": [
+    "Update API documentation",
+    "Edit API documentation",
+    "Write API documentation",
+    "Publish API documentation",
+    "Update compliance documentation"
+  ]
+}
+
+
+example 4 :
+
+input :
+{
+  "task": "Update API documentation",
+  "top_k": 5,
+  "threshold": 0.5
+}
+output :
+{
+  "suggestions": [
+    "Update API documentation",
+    "Edit API documentation",
+    "Write API documentation",
+    "Publish API documentation",
+    "Update compliance documentation"
+  ]
+}
+
+
+example 5 :
+
+input :
+{
+  "task": "Create UI mockups for dashboard",
+  "top_k": 7,
+  "threshold": 0.5
+}
+output :
+{
+  "suggestions": [
+    "Create UI mockups for dashboard",
+    "Develop UI mockups for dashboard",
+    "Produce UI mockups for dashboard",
+    "Design UI mockups for dashboard",
+    "Prototype UI mockups for dashboard",
+    "Review UI mockups for dashboard",
+    "Sketch UI mockups for dashboard"
+  ]
+}
+
+
+example 6 :
+
+input :
+{
+  "task": "Configure AWS EC2 instances",
+  "top_k": 7,
+  "threshold": 0.5
+}
+output :
+{
+  "suggestions": [
+    "Configure AWS EC2 instances",
+    "Setup AWS EC2 instances",
+    "Provision AWS EC2 instances",
+    "Deploy AWS EC2 instances",
+    "Secure AWS EC2 instances",
+    "Automate AWS EC2 instances",
+    "Scale AWS EC2 instances"
+  ]
+}
+
+
+example 7 :
+
+input :
+{
+  "task": "Perform root cause analysis",
+  "top_k": 10,
+  "threshold": 0.6
+}
+output :
+{
+  "suggestions": [
+    "Perform root cause analysis",
+    "Analyze root cause analysis",
+    "Evaluate root cause analysis",
+    "Compare root cause analysis",
+    "Inspect root cause analysis",
+    "Validate root cause analysis",
+    "Summarize root cause analysis",
+    "Conduct root cause analysis",
+    "Review root cause analysis",
+    "Audit root cause analysis"
+  ]
+}

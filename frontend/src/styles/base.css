@@ -1,0 +1,498 @@
+/* ============================================================================
+   Task Auto-Suggester — design tokens and primitives
+   Identity: warm paper, deep ink, violet signal, editorial serif display.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces ------------------------------------------------------------- */
+  --paper: #f5f2ea;
+  --paper-deep: #efeade;
+  --surface: #ffffff;
+  --surface-tint: #fbf8f1;
+  --surface-sunk: #f7f4ed;
+
+  /* Ink ------------------------------------------------------------------ */
+  --ink: #141419;
+  --ink-soft: #3c3c45;
+  --ink-muted: #6d6c68;
+  --ink-faint: #94918a;
+
+  /* Lines ---------------------------------------------------------------- */
+  --hairline: #e4ded1;
+  --hairline-soft: #efeae0;
+  --hairline-strong: #d3cab7;
+
+  /* Violet signal -------------------------------------------------------- */
+  --violet: #5747dd;
+  --violet-hover: #4a39ce;
+  --violet-ink: #32249b;
+  --violet-soft: #ece7fd;
+  --violet-line: #d8cffa;
+
+  /* Supporting tones ----------------------------------------------------- */
+  --amber: #a9601f;
+  --amber-soft: #f8ecda;
+  --sage: #2b6a4e;
+  --sage-soft: #e3efe7;
+  --sage-line: #c6e0d0;
+  --rose: #a1382f;
+  --rose-soft: #f9e8e3;
+  --rose-line: #f0cdc5;
+
+  /* Type ----------------------------------------------------------------- */
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+
+  /* Geometry ------------------------------------------------------------- */
+  --r-xs: 4px;
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  --shadow-1: 0 1px 2px rgba(20, 20, 25, 0.04);
+  --shadow-2: 0 1px 1px rgba(20, 20, 25, 0.03), 0 10px 22px -18px rgba(20, 20, 25, 0.35);
+  --shadow-3: 0 1px 2px rgba(20, 20, 25, 0.04), 0 28px 48px -30px rgba(20, 20, 25, 0.4);
+  --shadow-violet: 0 6px 18px -10px rgba(65, 48, 190, 0.65);
+
+  --ring: 0 0 0 3px rgba(87, 71, 221, 0.2);
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --transition: 160ms var(--ease);
+}
+
+/* ---------------------------------------------------------------- reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 8% -12%, #fffdf6 0%, rgba(255, 253, 246, 0) 62%),
+    radial-gradient(900px 460px at 100% -4%, #f7f2ff 0%, rgba(247, 242, 255, 0) 58%),
+    var(--paper);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--violet-line);
+  color: var(--violet-ink);
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  transform: translateY(-160%);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------ typography */
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.display em {
+  font-style: italic;
+  color: var(--violet);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+.eyebrow.on-violet::before {
+  background: var(--violet);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0;
+}
+
+.note {
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.muted-body {
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+
+.field-error {
+  color: var(--rose);
+  font-size: 12px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--violet-ink);
+  font-size: 12.5px;
+  font-weight: 550;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--violet);
+}
+
+.link svg {
+  transition: transform var(--transition);
+}
+
+.link:hover svg {
+  transform: translate(1px, -1px);
+}
+
+.link-button {
+  padding: 0;
+  margin-left: 2px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  opacity: 1;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--r-xs);
+  background: var(--surface-sunk);
+  color: var(--ink-soft);
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #6857e6 0%, var(--violet) 52%, #4f3fd2 100%);
+  border-color: #4b3bc9;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(50, 36, 155, 0.24),
+    var(--shadow-violet);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: linear-gradient(180deg, #725fee 0%, #5e4de6 52%, #5443d8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 4px rgba(50, 36, 155, 0.24),
+    0 10px 24px -10px rgba(65, 48, 190, 0.7);
+}
+
+.btn-secondary {
+  border-color: var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--ink-faint);
+  background: var(--surface-tint);
+}
+
+.btn-quiet {
+  color: var(--ink-soft);
+  border-color: transparent;
+}
+
+.btn-quiet:not(:disabled):hover {
+  background: rgba(20, 20, 25, 0.05);
+  color: var(--ink);
+}
+
+.btn-ghost {
+  color: var(--ink-muted);
+}
+
+.btn-ghost:not(:disabled):hover {
+  background: rgba(20, 20, 25, 0.05);
+  color: var(--ink);
+}
+
+.btn-sm {
+  height: 31px;
+  padding: 0 11px;
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+}
+
+.btn-lg {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-radius: var(--r-lg);
+}
+
+/* ---------------------------------------------------------------- inputs */
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--violet-line);
+  box-shadow: var(--ring);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  margin: 10px 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--violet) 0%,
+    var(--violet) var(--fill, 45%),
+    var(--hairline) var(--fill, 45%),
+    var(--hairline) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid var(--violet);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(20, 20, 25, 0.16),
+    0 0 0 4px rgba(87, 71, 221, 0.09);
+  cursor: grab;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  box-shadow:
+    0 1px 2px rgba(20, 20, 25, 0.16),
+    0 0 0 6px rgba(87, 71, 221, 0.14);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--violet);
+  border-radius: 50%;
+  background: #fff;
+  cursor: grab;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--hairline);
+}
+
+input[type="range"]:focus-visible {
+  box-shadow: var(--ring);
+}
+
+/* --------------------------------------------------------------- loading */
+.spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  border: 1.8px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: spin 0.65s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------ animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

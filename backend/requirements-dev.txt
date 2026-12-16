@@ -1,0 +1,8 @@
+-r requirements.txt
+
+pytest==9.2.0
+httpx==0.28.1
+ruff==0.17.5
+
+# Offline clustering tool only (backend/tools/cluster_tasks.py).
+scikit-learn==1.6.1
