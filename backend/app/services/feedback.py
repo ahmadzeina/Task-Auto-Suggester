@@ -54,6 +54,22 @@ class FeedbackService:
         feedback_path = self._legacy_dir / "feedback.json"
         adjustments_path = self._legacy_dir / "adjustments.json"
 
+        def read_legacy_json(path, default):
+            try:
+                raw = path.read_bytes()
+
+                # Support UTF-16 files with a byte-order mark and normal UTF-8 files.
+                if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+                    content = raw.decode("utf-16")
+                else:
+                    content = raw.decode("utf-8-sig")
+
+                return json.loads(content)
+
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                logger.warning("could not read legacy JSON file %s", path)
+                return default
+
         with self._db.connection() as connection:
             feedback_empty = connection.execute("SELECT COUNT(*) FROM feedback").fetchone()[0] == 0
             adjustments_empty = (
@@ -64,11 +80,8 @@ class FeedbackService:
         imported_adjustments = 0
 
         if feedback_empty and feedback_path.exists():
-            try:
-                entries = json.loads(feedback_path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                logger.warning("could not read legacy feedback file %s", feedback_path)
-                entries = []
+            entries = read_legacy_json(feedback_path, [])
+
             if isinstance(entries, list):
                 with self._db.connection() as connection:
                     for entry in entries:
@@ -101,11 +114,7 @@ class FeedbackService:
                         imported_feedback += 1
 
         if adjustments_empty and adjustments_path.exists():
-            try:
-                adjustments = json.loads(adjustments_path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                logger.warning("could not read legacy adjustments file %s", adjustments_path)
-                adjustments = {}
+            adjustments = read_legacy_json(adjustments_path, {})
             if isinstance(adjustments, dict):
                 with self._db.connection() as connection:
                     for raw_key, delta in adjustments.items():
