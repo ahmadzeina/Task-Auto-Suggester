@@ -11,6 +11,7 @@ spacy==3.8.7
 # Authentication: JWT tokens and password hashing
 pyjwt[crypto]==2.8.0
 passlib[bcrypt]==1.7.4
+bcrypt==4.3.0
 email-validator==2.4.0
 
 # Language model used by the preprocessing step.
