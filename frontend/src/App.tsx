@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import { Sidebar, type Page } from "./components/Sidebar";
 import { useBootSequence } from "./hooks/useBootSequence";
@@ -103,6 +104,7 @@ export default function App() {
             <LoginPage onNavigate={navigate} />
           )}
         </main>
+        <Analytics />
       </div>
     );
   }
@@ -139,6 +141,7 @@ export default function App() {
           />
         )}
       </main>
+      <Analytics />
     </div>
   );
 }
